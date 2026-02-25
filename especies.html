@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo1.png">
+    <title>Guardianes del Mar | Especies</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/especies.css">
+</head>
+<body>
+    
+    <!-- HEADER CON LOGO Y TEXTO JUNTOS -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <img src="logo1.png" alt="Guardianes del Mar" class="header-logo">
+                    <span class="logo-text">Guardianes del Mar</span>
+                </div>
+            </div>
+        
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="mapa.html"><i class="fas fa-map-marked-alt"></i> Mapa</a></li>
+                    <li><a href="especies.html" class="active"><i class="fas fa-fish"></i> Especies</a></li>
+                    <li><a href="eco-retos.html"><i class="fas fa-gamepad"></i> Eco-Retos</a></li>
+                    <li><a href="como-ayudar.html"><i class="fas fa-heart"></i> Cómo Ayudar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BARRA DE FILTROS REDISEÑADA -->
+    <div class="filters-bar">
+        <div class="filters-container">
+            
+            <div class="filter-title">
+                <i class="fas fa-filter"></i>
+                <span>Filtrar:</span>
+            </div>
+
+            <!-- Región -->
+            <div class="filter-dropdown">
+                <label for="filter-region">Región:</label>
+                <select id="filter-region" class="filter-select">
+                    <option value="todas">Todas</option>
+                    <option value="pacifico">🌊 Pacífico</option>
+                    <option value="caribe">🏝️ Caribe</option>
+                </select>
+            </div>
+
+            <!-- Tipo -->
+            <div class="filter-dropdown">
+                <label for="filter-tipo">Tipo:</label>
+                <select id="filter-tipo" class="filter-select">
+                    <option value="todas">Todos</option>
+                    <option value="tortuga">🐢 Tortugas</option>
+                    <option value="tiburon">🦈 Tiburones</option>
+                    <option value="mamifero">🐋 Mamíferos</option>
+                    <option value="coral">🪸 Corales</option>
+                    <option value="raya">🐟 Rayas</option>
+                    <option value="pez">🐠 Peces</option>
+                </select>
+            </div>
+
+            <!-- Amenaza -->
+            <div class="filter-dropdown">
+                <label for="filter-amenaza">Amenaza:</label>
+                <select id="filter-amenaza" class="filter-select">
+                    <option value="todas">Todos</option>
+                    <option value="critico">🔴 Crítico / En Peligro</option>
+                    <option value="vulnerable">🟡 Vulnerable</option>
+                    <option value="menor">🟢 Preocupación Menor</option>
+                </select>
+            </div>
+
+            <!-- Grupo de acciones a la derecha -->
+            <div class="filters-actions">
+                <button id="btn-limpiar-filtros" class="btn-limpiar">
+                    <i class="fas fa-redo-alt"></i> Limpiar
+                </button>
+
+                <div class="especies-count-display">
+                    <strong id="count-especies">25</strong> especies
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE ESPECIES -->
+    <main class="especies-main">
+        <div class="especies-grid" id="especies-container">
+            <!-- Generado por JS -->
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button id="btn-scroll-top" class="btn-scroll-top" title="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="js/especies-data.js"></script>
+    <script src="js/especies.js"></script>
+
+</body>
+</html>

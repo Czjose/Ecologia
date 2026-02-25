@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo1.png">
+    <title>Guardianes del Mar | Eco-Retos</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/eco-retos.css">
+    <link rel="stylesheet" href="css/memoria.css">
+</head>
+
+<body class="eco-body">
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <img src="logo1.png" alt="Guardianes del Mar" class="header-logo">
+                    <span class="logo-text">Guardianes del Mar</span>
+                </div>
+            </div>
+        
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="mapa.html"><i class="fas fa-map-marked-alt"></i> Mapa</a></li>
+                    <li><a href="especies.html"><i class="fas fa-fish"></i> Especies</a></li>
+                    <li><a href="eco-retos.html" class="active"><i class="fas fa-gamepad"></i> Eco-Retos</a></li>
+                    <li><a href="como-ayudar.html"><i class="fas fa-heart"></i> Cómo Ayudar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="eco-container">
+
+        <!-- Header decorativo -->
+        <div class="eco-header">
+            <h1 class="eco-title">
+                <i class="fas fa-trophy"></i>
+                Eco-Retos
+                <i class="fas fa-trophy"></i>
+            </h1>
+            <p class="eco-subtitle">¡Elige tu desafío y conviértete en un Guardián del Mar!</p>
+        </div>
+
+        <!-- Selector de juego -->
+        <div id="game-selection" class="game-selection">
+            <div class="game-cards">
+                <div class="game-card" onclick="showQuizSelection()">
+                    <div class="game-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Eco-Trivia</h3>
+                    <p>Pon a prueba tus conocimientos con preguntas sobre especies marinas</p>
+                    <span class="game-feature">10 preguntas · 3 niveles</span>
+                </div>
+
+                <div class="game-card" onclick="showMemoryGame()">
+                    <div class="game-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Juego de Memoria</h3>
+                    <p>Encuentra los pares de especies marinas y pon a prueba tu memoria</p>
+                    <span class="game-feature">8 pares · 60 segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector de nivel (Quiz) -->
+        <div id="level-selection" class="level-selection hidden">
+            <button class="btn-back" onclick="showGameSelection()">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            <h2 class="selection-title">Selecciona tu nivel:</h2>
+            <div class="level-buttons">
+                <button onclick="startQuiz('facil')" class="btn-level facil">
+                    <i class="fas fa-seedling"></i>
+                    <span>Fácil</span>
+                    <small>20 segundos</small>
+                </button>
+                <button onclick="startQuiz('medio')" class="btn-level medio">
+                    <i class="fas fa-water"></i>
+                    <span>Medio</span>
+                    <small>15 segundos</small>
+                </button>
+                <button onclick="startQuiz('dificil')" class="btn-level dificil">
+                    <i class="fas fa-skull"></i>
+                    <span>Difícil</span>
+                    <small>10 segundos</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Juego de memoria -->
+        <div id="memory-game-container" class="memory-game-container hidden">
+            <button class="btn-back" onclick="showGameSelection()">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            
+            <div class="memory-header">
+                <h2><i class="fas fa-brain"></i> Juego de Memoria Marina</h2>
+                <p>Encuentra todos los pares de especies</p>
+            </div>
+
+            <div class="memory-layout">
+                <div class="memory-board">
+                    <table>
+                        <tr>
+                            <td><button id="0" onclick="destapar(0)" class="card"></button></td>
+                            <td><button id="1" onclick="destapar(1)" class="card"></button></td>
+                            <td><button id="2" onclick="destapar(2)" class="card"></button></td>
+                            <td><button id="3" onclick="destapar(3)" class="card"></button></td>
+                        </tr>
+                        <tr>
+                            <td><button id="4" onclick="destapar(4)" class="card"></button></td>
+                            <td><button id="5" onclick="destapar(5)" class="card"></button></td>
+                            <td><button id="6" onclick="destapar(6)" class="card"></button></td>
+                            <td><button id="7" onclick="destapar(7)" class="card"></button></td>
+                        </tr>
+                        <tr>
+                            <td><button id="8" onclick="destapar(8)" class="card"></button></td>
+                            <td><button id="9" onclick="destapar(9)" class="card"></button></td>
+                            <td><button id="10" onclick="destapar(10)" class="card"></button></td>
+                            <td><button id="11" onclick="destapar(11)" class="card"></button></td>
+                        </tr>
+                        <tr>
+                            <td><button id="12" onclick="destapar(12)" class="card"></button></td>
+                            <td><button id="13" onclick="destapar(13)" class="card"></button></td>
+                            <td><button id="14" onclick="destapar(14)" class="card"></button></td>
+                            <td><button id="15" onclick="destapar(15)" class="card"></button></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="memory-panel">
+                    <div class="memory-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="stat-label">Aciertos</span>
+                            <span class="stat-value" id="contador_aciertos">0</span>
+                        </div>
+                        <div class="stat-card" id="cronometro-card">
+                            <i class="fas fa-clock"></i>
+                            <span class="stat-label">Tiempo</span>
+                            <span class="stat-value" id="contador_cronometro">60</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-arrows-alt"></i>
+                            <span class="stat-label">Movimientos</span>
+                            <span class="stat-value" id="contador_movimientos">0</span>
+                        </div>
+                    </div>
+
+                    <div class="memory-controls">
+                        <button id="btnIniciar" onclick="iniciarJuego()" class="btn-memory primary">
+                            <i class="fas fa-play"></i> Iniciar juego
+                        </button>
+                        <button id="btnPausar" onclick="pausarJuego()" class="btn-memory warning" disabled>
+                            <i class="fas fa-pause"></i> Pausar
+                        </button>
+                        <button id="btnSilenciar" onclick="toggleSonido()" class="btn-memory secondary" style="background: #64748b;">
+                            <i class="fas fa-volume-up"></i> Silenciar
+                        </button>
+                        <button id="btnReiniciar" onclick="reiniciarJuego()" class="btn-memory danger">
+                            <i class="fas fa-redo-alt"></i> Reiniciar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz activo -->
+        <div id="quiz-box" class="quiz-box hidden">
+            <button class="btn-back" onclick="volverAlMenu()">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            
+            <div class="quiz-header">
+                <div class="quiz-stats">
+                    <span class="question-counter">
+                        <i class="fas fa-question-circle"></i>
+                        <span id="current-question">1</span>/<span id="total-questions">10</span>
+                    </span>
+                    <span class="score-display">
+                        <i class="fas fa-star"></i>
+                        Puntaje: <span id="current-score">0</span>
+                    </span>
+                </div>
+                <div class="timer-container">
+                    <div id="timer" class="timer">20</div>
+                    <div class="timer-label">segundos</div>
+                </div>
+            </div>
+
+            <div class="progress-container" id="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question" class="question-text"></h2>
+            </div>
+
+            <div id="options" class="options-grid"></div>
+
+            <div id="feedback" class="feedback hidden">
+                <i class="fas fa-info-circle"></i>
+                <span id="feedback-message"></span>
+            </div>
+        </div>
+
+        <!-- Resultado final del Quiz -->
+        <div id="result-box" class="result-box hidden">
+            <div class="result-header">
+                <i class="fas fa-flag-checkered result-icon"></i>
+                <h2>¡Eco-Reto Completado!</h2>
+            </div>
+            
+            <div class="result-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Puntaje final</span>
+                    <span class="stat-value" id="final-score">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Respuestas correctas</span>
+                    <span class="stat-value" id="correct-answers">0/10</span>
+                </div>
+            </div>
+
+            <div id="badge-container" class="badge-container"></div>
+
+            <div class="result-actions">
+                <button onclick="showGameSelection()" class="btn-restart">
+                    <i class="fas fa-home"></i>
+                    Otro reto
+                </button>
+                <button onclick="window.location.href='especies.html'" class="btn-study">
+                    <i class="fas fa-book-open"></i>
+                    Estudiar especies
+                </button>
+            </div>
+        </div>
+
+        <!-- Pantalla final del juego de memoria -->
+        <div id="pantallaFinal" class="pantalla-final oculto">
+            <div class="modal">
+                <h2 id="mensajeFinal"></h2>
+                <div class="modal-buttons">
+                    <button onclick="jugarOtraVezMemoria()" class="btn-restart">
+                        <i class="fas fa-redo-alt"></i> Jugar otra vez
+                    </button>
+                    <button onclick="showGameSelection()" class="btn-study">
+                        <i class="fas fa-home"></i> Volver al menú
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="js/especies-data.js"></script>
+    <script src="js/eco-retos.js"></script>
+    <script src="js/memoria.js"></script>
+    
+    <script>
+        function showGameSelection() {
+            document.getElementById('game-selection').classList.remove('hidden');
+            document.getElementById('level-selection').classList.add('hidden');
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('result-box').classList.add('hidden');
+            document.getElementById('memory-game-container').classList.add('hidden');
+            document.getElementById('pantallaFinal').classList.add('oculto');
+            
+            if (typeof juego !== 'undefined' && juego) {
+                juego.detenerTemporizador();
+                juego.resetGame();
+            }
+            
+            if (typeof reiniciarJuego === 'function') {
+                reiniciarJuego();
+            }
+        }
+
+        function showQuizSelection() {
+            document.getElementById('game-selection').classList.add('hidden');
+            document.getElementById('level-selection').classList.remove('hidden');
+            document.getElementById('memory-game-container').classList.add('hidden');
+        }
+
+        function showMemoryGame() {
+            document.getElementById('game-selection').classList.add('hidden');
+            document.getElementById('level-selection').classList.add('hidden');
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('result-box').classList.add('hidden');
+            document.getElementById('memory-game-container').classList.remove('hidden');
+            document.getElementById('pantallaFinal').classList.add('oculto');
+            
+            if (typeof reiniciarJuego === 'function') {
+                reiniciarJuego();
+            }
+        }
+
+        function volverAlMenu() {
+            // Eliminado el confirm() para que sea instantáneo
+            showGameSelection();
+        }
+
+        function jugarOtraVezMemoria() {
+            document.getElementById('pantallaFinal').classList.add('oculto');
+            iniciarJuego();
+        }
+    </script>
+</body>
+</html>

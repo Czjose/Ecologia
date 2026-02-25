@@ -1,0 +1,665 @@
+/* ========================================
+   ESPECIES.CSS - GALERÍA REDISEÑADA
+   Más centrada, compacta y con identidad propia
+   ======================================== */
+
+/* ========================================
+   BARRA DE FILTROS - REDISEÑADA COMPACTA Y STICKY
+   ======================================== */
+.filters-bar {
+    background: white;
+    border-bottom: 2px solid #06b6d4;
+    padding: 0.75rem 2rem;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(3, 105, 161, 0.1);
+    /* <-- CAMBIO AQUÍ: Hacer la barra pegajosa */
+    position: sticky;
+    top: 90px; /* Altura del header (ajustar según sea necesario) */
+    z-index: 900;
+}
+
+.filters-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-title {
+    font-weight: 600;
+    color: #0369a1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    background: #f0f9ff;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    border-left: 3px solid #06b6d4;
+    white-space: nowrap;
+}
+
+/* Dropdowns - Más compactos */
+.filter-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #f8fafc;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    flex: 0 1 auto;
+}
+
+.filter-dropdown label {
+    font-weight: 600;
+    color: #0369a1;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.filter-select {
+    padding: 0.3rem 1.8rem 0.3rem 0.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #0f172a;
+    background-color: white;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.4rem center;
+}
+
+/* Grupo derecho (limpiar + contador) */
+.filters-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+/* Botón limpiar - Más compacto */
+.btn-limpiar {
+    padding: 0.4rem 1rem;
+    background: #06b6d4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.btn-limpiar:hover {
+    background: #0284c7;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+/* Contador - Compacto */
+.especies-count-display {
+    font-size: 0.85rem;
+    color: #475569;
+    font-weight: 500;
+    background: #f0f9ff;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #06b6d4;
+    white-space: nowrap;
+}
+
+.especies-count-display strong {
+    color: #0369a1;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-left: 0.2rem;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL - MÁS CENTRADO Y COMPACTO
+   ======================================== */
+.especies-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    background: #f8fafc;
+    min-height: calc(100vh - 180px);
+}
+
+.especies-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* ========================================
+   TARJETA DE ESPECIE - MÁS COMPACTA
+   ======================================== */
+.especie-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(3, 105, 161, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.especie-card:hover {
+    box-shadow: 0 8px 24px rgba(3, 105, 161, 0.15);
+    transform: translateY(-4px);
+    border-color: #06b6d4;
+}
+
+.especie-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background-color: #f0f9ff;
+}
+
+.especie-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.especie-card:hover .especie-image {
+    transform: scale(1.05);
+}
+
+.badge-region-float {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0369a1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 1px solid #06b6d4;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+.especie-content {
+    padding: 2rem;
+}
+
+.especie-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #f0f9ff;
+    padding-bottom: 1rem;
+}
+
+.especie-tipo-tag {
+    font-size: 0.9rem;
+    color: #06b6d4;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.especie-nombre {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.especie-cientifico {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: #64748b;
+    margin-bottom: 0.75rem;
+}
+
+.especie-badges {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.badge-amenaza {
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.badge-amenaza.critico {
+    background-color: #dc2626;
+    color: white;
+}
+
+.badge-amenaza.vulnerable {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.badge-amenaza.menor {
+    background-color: #10b981;
+    color: white;
+}
+
+.badge-codigo {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
+
+.riesgo-barra-wrap {
+    margin: 1rem 0 1.5rem;
+}
+
+.riesgo-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.riesgo-label span:last-child {
+    font-weight: 600;
+}
+
+.riesgo-label .critico-text {
+    color: #dc2626;
+}
+
+.riesgo-label .vulnerable-text {
+    color: #f59e0b;
+}
+
+.riesgo-label .menor-text {
+    color: #10b981;
+}
+
+.riesgo-barra {
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.riesgo-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.riesgo-fill.critico {
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+}
+
+.riesgo-fill.vulnerable {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.riesgo-fill.menor {
+    background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.especie-section {
+    margin-bottom: 1.5rem;
+}
+
+.especie-section:last-child {
+    margin-bottom: 0;
+}
+
+.descripcion-box {
+    background-color: #f0f9ff;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border-left: 4px solid #06b6d4;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0369a1;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.section-title i {
+    color: #06b6d4;
+    font-size: 1.1rem;
+}
+
+.section-content {
+    color: #1e293b;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.amenazas-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.amenazas-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: #1e293b;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.amenazas-list li:last-child {
+    border-bottom: none;
+}
+
+.amenazas-list li::before {
+    content: "⚠️";
+    position: absolute;
+    left: 0;
+    font-size: 1rem;
+}
+
+.dato-curioso-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    border-left: 4px solid #06b6d4;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.dato-curioso-icono {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.dato-curioso-content {
+    flex: 1;
+}
+
+.dato-curioso-label {
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dato-curioso-texto {
+    margin: 0;
+    color: #1e293b;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.uicn-chip {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.uicn-chip.critico {
+    background-color: #dc2626;
+    color: white;
+}
+
+.uicn-chip.vulnerable {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.uicn-chip.menor {
+    background-color: #10b981;
+    color: white;
+}
+
+.lugar-referencia {
+    background: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+}
+
+.lugar-referencia i {
+    color: #06b6d4;
+}
+
+/* ========================================
+   FUENTES DE INFORMACIÓN
+   ======================================== */
+.fuentes-section {
+    background-color: #f0f9ff;
+    border-left: 4px solid #06b6d4;
+    padding: 1rem;
+    margin: 1.5rem 0 0;
+    border-radius: 8px;
+}
+
+.fuentes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.fuente-info {
+    font-size: 0.9rem;
+    background-color: white;
+    padding: 0.8rem;
+    border-radius: 6px;
+    margin: 0;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+}
+
+.fuente-info i {
+    color: #06b6d4;
+}
+
+/* ========================================
+   BOTÓN VOLVER ARRIBA
+   ======================================== */
+.btn-scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #06b6d4;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1000;
+}
+
+.btn-scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-scroll-top:hover {
+    background-color: #0284c7;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(6, 182, 212, 0.4);
+}
+
+/* ========================================
+   ESTADO OCULTO
+   ======================================== */
+.especie-card.hidden {
+    display: none;
+}
+
+/* ========================================
+   ANIMACIÓN DE ENTRADA
+   ======================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+    border: 2px dashed #06b6d4;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #06b6d4;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    color: #0369a1;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: #64748b;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .filters-bar {
+        padding: 1rem;
+        top: 80px; /* Ajuste para móvil */
+    }
+    
+    .filters-container {
+        gap: 0.8rem;
+    }
+    
+    .filter-title {
+        width: 100%;
+        margin-bottom: 0;
+    }
+    
+    .filter-dropdown {
+        flex: 1 1 auto;
+        min-width: 45%;
+    }
+    
+    .filters-actions {
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+    }
+    
+    .especies-main {
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+    }
+    
+    .especie-image-wrap {
+        height: 250px;
+    }
+    
+    .especie-content {
+        padding: 1.5rem;
+    }
+    
+    .especie-nombre {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-dropdown {
+        min-width: 100%;
+    }
+    
+    .filters-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .btn-limpiar {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .especies-count-display {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .especie-nombre {
+        font-size: 1.3rem;
+    }
+    
+    .especie-cientifico {
+        font-size: 1rem;
+    }
+    
+    .especies-main {
+        padding: 1rem;
+    }
+    
+    .dato-curioso-box {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

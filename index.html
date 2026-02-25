@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo1.png">
+    <title>Guardianes del Mar | Inicio</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- CSS específico para la página de inicio -->
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="home-body">
+    
+    <!-- HEADER CON LOGO Y TEXTO JUNTOS -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <img src="logo1.png" alt="Guardianes del Mar" class="header-logo">
+                    <span class="logo-text">Guardianes del Mar</span>
+                </div>
+            </div>
+        
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="mapa.html"><i class="fas fa-map-marked-alt"></i> Mapa</a></li>
+                    <li><a href="especies.html"><i class="fas fa-fish"></i> Especies</a></li>
+                    <li><a href="eco-retos.html"><i class="fas fa-gamepad"></i> Eco-Retos</a></li>
+                    <li><a href="como-ayudar.html"><i class="fas fa-heart"></i> Cómo Ayudar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL - HERO SECTION CON ANIMACIÓN DE OLAS -->
+    <main class="home-main">
+        
+        <!-- Contenedor con animación de olas de fondo -->
+        <div class="hero-section">
+            
+            <!-- MINI-ECOSISTEMA ACUÁTICO: Más variedad de animales marinos -->
+            <!-- Peces -->
+            <i class="fas fa-fish fish-decoration fish-1"></i>
+            <i class="fas fa-fish fish-decoration fish-2"></i>
+            <i class="fas fa-fish fish-decoration fish-3"></i>
+            <i class="fas fa-fish fish-decoration fish-4"></i>
+            <i class="fas fa-fish fish-decoration fish-5"></i>
+            
+            <!-- Tortugas marinas -->
+            <i class="fas fa-turtle turtle-decoration turtle-1"></i>
+            <i class="fas fa-turtle turtle-decoration turtle-2"></i>
+            
+            <!-- Delfines y ballenas -->
+            <i class="fas fa-dolphin dolphin-decoration dolphin-1"></i>
+            <i class="fas fa-dolphin dolphin-decoration dolphin-2"></i>
+            <i class="fas fa-dolphin dolphin-decoration dolphin-3"></i>
+            <i class="fas fa-water whale-decoration whale-1"></i> <!-- Representando ballena -->
+            
+            <!-- Medusas y estrellas de mar (usando íconos alternativos) -->
+            <i class="fas fa-star starfish-decoration starfish-1"></i>
+            <i class="fas fa-star starfish-decoration starfish-2"></i>
+            <i class="fas fa-circle jellyfish-decoration jellyfish-1"></i>
+            <i class="fas fa-circle jellyfish-decoration jellyfish-2"></i>
+            
+            <!-- Algas y plantas marinas -->
+            <i class="fas fa-leaf algae-decoration algae-1"></i>
+            <i class="fas fa-leaf algae-decoration algae-2"></i>
+            <i class="fas fa-leaf algae-decoration algae-3"></i>
+            
+            <!-- Capas de olas animadas -->
+            <div class="wave wave1"></div>
+            <div class="wave wave2"></div>
+            <div class="wave wave3"></div>
+            
+            <!-- Contenido principal con fade-in -->
+            <div class="hero-content fade-in">
+                
+                <!-- Dato impactante superior -->
+                <div class="impact-fact">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>El 30% de las especies marinas del Pacífico panameño enfrentan amenazas</span>
+                </div>
+                
+                <!-- Título principal -->
+                <h1 class="hero-title">
+                    <span class="title-line">Guardianes del Mar:</span>
+                    <span class="title-line highlight">Protejamos las Especies Marinas de Panamá</span>
+                </h1>
+                
+                <!-- Frase inspiradora -->
+                <p class="hero-subtitle">
+                    Explora, aprende y conviértete en un protector de nuestro océano. 
+                    Cada pequeña acción cuenta para salvar a las especies que habitan nuestras aguas.
+                </p>
+                
+                <!-- Botones de acción -->
+                <div class="hero-buttons">
+                    <a href="mapa.html" class="btn-hero btn-primary">
+                        <i class="fas fa-map-marked-alt"></i>
+                        Explorar el Mapa
+                    </a>
+                    <a href="especies.html" class="btn-hero btn-secondary">
+                        <i class="fas fa-fish"></i>
+                        Descubre las Especies
+                    </a>
+                </div>
+                
+                <!-- Mini estadísticas - AHORA CON LAS 4 CATEGORÍAS -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">25</span>
+                        <span class="stat-label">Especies registradas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">🔴 13</span>
+                        <span class="stat-label">En peligro crítico</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">🟡 7</span>
+                        <span class="stat-label">Vulnerables</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">🟢 5</span>
+                        <span class="stat-label">Preocupación menor</span>
+                    </div>
+                </div>
+                
+                <!-- Indicador de scroll -->
+                <div class="scroll-indicator">
+                    <span>Descubre más</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                
+            </div><!-- fin hero-content -->
+        </div><!-- fin hero-section -->
+        
+        <!-- SECCIÓN DE CARACTERÍSTICAS (CON ENLACES AÑADIDOS) -->
+        <div class="features-section">
+            <div class="features-container">
+                
+                <!-- Tarjeta Mapa Interactivo con enlace -->
+                <a href="mapa.html" class="feature-card fade-in delay-1" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Mapa interactivo</h3>
+                    <p>Descubre dónde viven las especies marinas en las costas de Panamá, tanto en el Pacífico como en el Caribe.</p>
+                </a>
+                
+                <!-- Tarjeta Enciclopedia Visual con enlace -->
+                <a href="especies.html" class="feature-card fade-in delay-2" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Enciclopedia visual</h3>
+                    <p>Conoce cada especie con fotografías reales, datos curiosos y su estado de conservación actual.</p>
+                </a>
+                
+                <!-- Tarjeta Eco-Retos con enlace -->
+                <a href="eco-retos.html" class="feature-card fade-in delay-3" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Eco-Retos</h3>
+                    <p>Pon a prueba tus conocimientos con divertidas trivias y gana insignias como Guardián del Mar.</p>
+                </a>
+                
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="js/home.js"></script>
+</body>
+</html>
